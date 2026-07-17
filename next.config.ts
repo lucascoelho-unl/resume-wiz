@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  serverExternalPackages: ['@mastra/duckdb', 'duckdb', '@mastra/libsql', 'libsql'],
 };
 
 export default nextConfig;

@@ -5,15 +5,11 @@ import { LibSQLStore } from '@mastra/libsql';
 import { DuckDBStore } from "@mastra/duckdb";
 import { MastraCompositeStore } from '@mastra/core/storage';
 import { Observability, MastraStorageExporter, MastraPlatformExporter, SensitiveDataFilter } from '@mastra/observability';
-import { placeholderWorkflow } from './workflows/placeholder-workflow';
-import { placeholderAgent } from './agents/placeholder-agent';
-import { placeholderTool } from './tools/placeholder-tool';
+import { resumeVerifierAgent } from './agents/resume-verifier';
 
 
 export const mastra = new Mastra({
-  workflows: { placeholderWorkflow },
-  agents: { placeholderAgent },
-  tools: { placeholderTool },
+  agents: { resumeVerifierAgent },
   storage: new MastraCompositeStore({
     id: 'composite-storage',
     default: new LibSQLStore({
