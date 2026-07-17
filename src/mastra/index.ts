@@ -5,11 +5,26 @@ import { LibSQLStore } from '@mastra/libsql';
 import { DuckDBStore } from "@mastra/duckdb";
 import { MastraCompositeStore } from '@mastra/core/storage';
 import { Observability, MastraStorageExporter, MastraPlatformExporter, SensitiveDataFilter } from '@mastra/observability';
-import { resumeVerifierAgent } from './agents/resume-verifier';
+
+import { seniorRecruiterAgent } from './agents/senior-recruiter';
+import { hiringManagerAgent } from './agents/hiring-manager';
+import { atsScreenerAgent } from './agents/ats-screener';
+import { masterRewriterAgent } from './agents/master-rewriter';
+import { resumeValidatorAgent } from './agents/resume-validator';
+import { resumeAnalysisWorkflow } from './workflows/resume-analysis';
 
 
 export const mastra = new Mastra({
-  agents: { resumeVerifierAgent },
+  agents: {
+    seniorRecruiterAgent,
+    hiringManagerAgent,
+    atsScreenerAgent,
+    masterRewriterAgent,
+    resumeValidatorAgent,
+  },
+  workflows: {
+    resumeAnalysisWorkflow,
+  },
   storage: new MastraCompositeStore({
     id: 'composite-storage',
     default: new LibSQLStore({
