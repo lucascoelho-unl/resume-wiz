@@ -1,26 +1,199 @@
 @import "tailwindcss";
 
+/* ── Design Tokens ── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #FAF7F2;
+  --paper-warm: #F5F0E8;
+  --ink: #1A1A1A;
+  --ink-soft: #5C5C5C;
+  --ink-muted: #9A9490;
+  --red-ink: #C4362C;
+  --red-ink-hover: #A82D24;
+  --red-ink-light: #FFF0EE;
+  --blue-ink: #2B5EA7;
+  --blue-ink-light: #EEF3FB;
+  --rule: #E0DBD4;
+  --rule-faint: #EDE9E3;
+  --surface: #F2EDE6;
+  --surface-hover: #EBE5DC;
+  --shadow-soft: rgba(26, 26, 26, 0.04);
+  --shadow-medium: rgba(26, 26, 26, 0.08);
 }
 
+/* ── Tailwind v4 Theme ── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-paper-warm: var(--paper-warm);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-red-ink: var(--red-ink);
+  --color-red-ink-hover: var(--red-ink-hover);
+  --color-red-ink-light: var(--red-ink-light);
+  --color-blue-ink: var(--blue-ink);
+  --color-blue-ink-light: var(--blue-ink-light);
+  --color-rule: var(--rule);
+  --color-rule-faint: var(--rule-faint);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --font-serif: var(--font-instrument-serif);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* ── Base ── */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--red-ink);
+  color: #fff;
+}
+
+/* ── Ruled-Paper Background ── */
+.ruled-paper {
+  background-image:
+    linear-gradient(var(--rule-faint) 1px, transparent 1px);
+  background-size: 100% 28px;
+  background-position: 0 0;
+}
+
+.ruled-paper-with-margin {
+  background-image:
+    linear-gradient(var(--rule-faint) 1px, transparent 1px),
+    linear-gradient(90deg, var(--red-ink) 1px, transparent 1px);
+  background-size: 100% 28px, 100% 100%;
+  background-position: 0 0, 32px 0;
+  background-repeat: repeat, no-repeat;
+}
+
+/* ── Animations ── */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scan-line {
+  0% { top: 0%; opacity: 0; }
+  5% { opacity: 1; }
+  95% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes skeleton-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out both;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out both;
+}
+
+.animate-scan-line {
+  animation: scan-line 2.2s linear infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+.skeleton-bar {
+  background: linear-gradient(
+    90deg,
+    var(--rule-faint) 0%,
+    var(--surface) 40%,
+    var(--rule-faint) 80%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.8s ease-in-out infinite;
+  border-radius: 4px;
+}
+
+/* ── Prose overrides for feedback markdown ── */
+.editor-prose h1,
+.editor-prose h2,
+.editor-prose h3 {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.editor-prose h3 {
+  font-size: 1.2rem;
+  font-weight: 400;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.editor-prose h3:first-child {
+  margin-top: 0;
+}
+
+.editor-prose p {
+  color: var(--ink-soft);
+  line-height: 1.75;
+  margin-bottom: 1rem;
+}
+
+.editor-prose strong {
+  color: var(--red-ink);
+  font-weight: 600;
+}
+
+.editor-prose ul,
+.editor-prose ol {
+  padding-left: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.editor-prose li {
+  color: var(--ink-soft);
+  line-height: 1.7;
+  margin-bottom: 0.35rem;
+}
+
+.editor-prose li::marker {
+  color: var(--red-ink);
+}
+
+.editor-prose code {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 0.85em;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+
+.editor-prose a {
+  color: var(--blue-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--blue-ink);
+  text-underline-offset: 2px;
+}
+
+.editor-prose a:hover {
+  color: var(--red-ink);
+  text-decoration-color: var(--red-ink);
 }
